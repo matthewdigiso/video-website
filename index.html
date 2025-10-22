@@ -16,29 +16,47 @@
   <div class="container py-5 text-center">
     <h2 class="mb-4 fw-semibold">🎬 Video Player</h2>
 
-    <!-- Main Video Placeholder -->
+    <!-- Main Video Player -->
     <div class="main-video mb-4">
-      1280 x 720 (Main Video)
+      <video id="mainVideo" width="100%" height="100%" controls>
+        <source src="videos/videoplayback.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
     </div>
 
-    <!-- Additional Video Options -->
+    <!-- Video Thumbnails -->
     <div class="row g-3">
       <div class="col-6 col-md-3">
-        <div class="video-option">Video 1</div>
+        <div class="video-option" src="videos/videoplayback2.mp4">Video 1</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="video-option">Video 2</div>
+        <div class="video-option" src="videos/videoplayback4.mp4">Video 2</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="video-option">Video 3</div>
+        <div class="video-option" data-video="videos/video3.mp4">Video 3</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="video-option">Video 4</div>
+        <div class="video-option" data-video="videos/video4.mp4">Video 4</div>
       </div>
     </div>
   </div>
-<img>
+
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Script -->
+  <script>
+    const mainVideo = document.getElementById('mainVideo');
+    const videoOptions = document.querySelectorAll('.video-option');
+
+    videoOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        const newSrc = option.getAttribute('data-video');
+        mainVideo.querySelector('source').src = newSrc;
+        mainVideo.load();
+        mainVideo.play();
+      });
+    });
+  </script>
 </body>
 </html>
